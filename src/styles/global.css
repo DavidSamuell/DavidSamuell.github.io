@@ -713,26 +713,12 @@ hr {
     border-color var(--transition-speed) ease;
 }
 
-.site-nav .page-link--lead {
-  color: var(--color-accent);
-}
-
-.site-nav .page-link--home {
-  display: none;
-}
-
 .site-nav .page-link:hover,
 .site-nav .page-link:focus-visible,
 .site-nav .page-link[aria-current='page'] {
   color: var(--color-link-hover);
   border-bottom-color: #8f8f8f;
   text-decoration: none;
-}
-
-.site-nav .page-link--lead:hover,
-.site-nav .page-link--lead:focus-visible {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
 }
 
 .nav-more {
@@ -1849,10 +1835,6 @@ hr {
     border-radius: var(--radius-md);
     border-bottom: 0;
     font-size: 1rem;
-  }
-
-  .site-nav .page-link--home {
-    display: inline-flex;
   }
 
   .site-nav .page-link:hover,

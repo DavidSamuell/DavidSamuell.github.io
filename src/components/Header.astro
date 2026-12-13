@@ -87,14 +87,14 @@ const isActive = (href: string) =>
       </button>
 
       <div class="trigger" id="site-nav-menu">
-        <a class="page-link page-link--home" href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a>
-        <a class="page-link page-link--lead" href="/blog/" aria-current={isActive('/blog') ? 'page' : undefined}>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <rect x="1.5" y="2.25" width="13" height="11.5" rx="2" />
-            <path d="M4.5 6h7M4.5 9h4.5" stroke-linecap="round" />
+        <a class="page-link" href="/" aria-current={isActive('/') ? 'page' : undefined}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
           </svg>
-          <span>Blog</span>
+          <span>Home</span>
         </a>
+        <a class="page-link" href="/blog/" aria-current={isActive('/blog') ? 'page' : undefined}>Blog</a>
         <a class="page-link" href="/experience/" aria-current={isActive('/experience') ? 'page' : undefined}>Experience</a>
         <a class="page-link" href="/research/" aria-current={isActive('/research') ? 'page' : undefined}>Research</a>
         <a class="page-link" href="/projects/" aria-current={isActive('/projects') ? 'page' : undefined}>Projects</a>
