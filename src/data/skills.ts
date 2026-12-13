@@ -61,10 +61,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'Backend & Cloud',
-    summary: 'Async Python (asyncio, gRPC streaming), Flask, Docker, GCP, Azure, AWS, OAuth 2.1, CI/CD',
+    summary: 'Async Python (asyncio, gRPC streaming), FastAPI, Flask, Docker, GCP, Azure, AWS, OAuth 2.1, CI/CD',
     items: [
       'Python',
       'Async Python (asyncio, gRPC streaming)',
+      'FastAPI',
       'REST APIs (Flask)',
       'pytest',
       'Docker',
