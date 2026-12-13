@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     name: 'MUDIDI',
     tagline: 'LLM Pipeline for Multilingual Dictionary Digitization',
     description:
-      'Python package (CLI, YAML configs, web dashboard) implementing a two-stage VLM/LLM framework that converts scanned archival dictionaries into SIL Toolbox MDF records, paired with a 30-dictionary benchmark on Hugging Face.',
+      'Python package (CLI, YAML configs, web dashboard) implementing a two-stage VLM/LLM framework that converts scanned print dictionaries into SIL Toolbox MDF records, paired with a 30-dictionary benchmark on Hugging Face.',
     tags: ['Document AI', 'Low-Resource NLP', 'EMNLP 2026'],
     deepDiveUrl: '/blog/mudidi-multilingual-dictionary-digitization/',
     links: [

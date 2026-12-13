@@ -1,7 +1,7 @@
 ---
 title: "MUDIDI: Digitizing Multilingual Dictionaries with Two-Stage Language Models"
 date: 2026-10-15
-description: "A technical deep dive into our EMNLP 2026 framework and 30-dictionary benchmark showing why decoupling faithful transcription from SIL Toolbox MDF parsing dramatically improves archival dictionary digitization."
+description: "A technical deep dive into our EMNLP 2026 framework and 30-dictionary benchmark showing why decoupling faithful transcription from SIL Toolbox MDF parsing dramatically improves multilingual dictionary digitization."
 tags: ["Low-Resource NLP", "Document AI", "EMNLP 2026"]
 heroImage: "/images/articles/mudidi-pipeline.svg"
 heroAlt: "MUDIDI two-stage framework diagram: scanned dictionary pages to Stage 1 transcription to Stage 2 SIL Toolbox MDF structuring"
@@ -24,7 +24,7 @@ In our EMNLP 2026 main-conference paper, **[MUDIDI: A Two-Stage Framework for Mu
 
 ## 1. Why Print Dictionaries Break Standard OCR
 
-Benchmarks like OCRBench, OmniDocBench, and Real5-OmniDocBench show fast progress on receipts, papers, and tables. Archival multilingual dictionaries combine four failure triggers on every page:
+Benchmarks like OCRBench, OmniDocBench, and Real5-OmniDocBench show fast progress on receipts, papers, and tables. Scanned multilingual dictionaries combine four failure triggers on every page:
 
 - **Mixed scripts and directions on one line:** Right-to-left Hebrew or Arabic headwords alongside left-to-right English or Turkish glosses, or Devanagari beside Latin phonetics.
 - **Rare glyphs and obsolete orthographies:** IPA letters (`ʔ`, tone bars `˩ ɕ ˧`), 19th-century Cyrillic or Arabic adaptations, and stacked diacritics.
@@ -252,7 +252,7 @@ Even supplying the alphabet list alone does not reliably stop this substitution.
 ### Open Limitations and Governance
 
 - **Scope & multimodal gaps:** Important scripts (Ethiopic, Hangul, traditional Mongolian, Tamil, Malayalam, Kannada) are not yet covered, and evaluation uses 3 pages/dictionary in Stage 1 and 1 page in Stage 2 rather than book-length runs. Alphabet lists were also provided purely as text strings rather than glyph images or image–text word pairs—likely limiting their benefit on unfamiliar scripts like Cuneiform, Syriac, and Kashmiri–Arabic. Finally, we have not yet ablated removing the page image from Stage 2 or compared against a single-stage image-to-MDF baseline.
-- **Data governance & ICIP:** Archival dictionaries may contain culturally restricted knowledge or colonial-era provenance. Work on Indigenous languages should balance **FAIR** with **CARE** principles for Indigenous Data Governance—respecting Indigenous Cultural and Intellectual Property (ICIP), prior consent, community attribution, and copyright—and treat model outputs strictly as provisional drafts for community-led review.
+- **Data governance & ICIP:** Historical dictionaries may contain culturally restricted knowledge or colonial-era provenance. Work on Indigenous languages should balance **FAIR** with **CARE** principles for Indigenous Data Governance—respecting Indigenous Cultural and Intellectual Property (ICIP), prior consent, community attribution, and copyright—and treat model outputs strictly as provisional drafts for community-led review.
 
 ---
 

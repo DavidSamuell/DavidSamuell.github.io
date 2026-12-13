@@ -9,9 +9,10 @@ export const SITE = {
   url: 'https://davidsamuell.github.io',
   location: 'Melbourne, Victoria, Australia',
   email: 'davidsamuel.7878@gmail.com',
+  emailCompose: 'https://mail.google.com/mail/?view=cm&fs=1&to=davidsamuel.7878@gmail.com',
   socials: {
     github: 'https://github.com/DavidSamuell',
-    linkedin: 'https://www.linkedin.com/in/david-samuel-setiawan',
+    linkedin: 'https://www.linkedin.com/in/davidsamuelsetiawan/',
     huggingface: 'https://huggingface.co/Davidsamuel101',
     bookbot: 'https://huggingface.co/bookbot',
     lazarus: 'https://huggingface.co/LazarusNLP',

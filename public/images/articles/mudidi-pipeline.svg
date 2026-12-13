@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="MUDIDI two-stage framework diagram: Scanned dictionary pages to Stage 1 transcription to Stage 2 SIL Toolbox MDF structuring">
   <rect width="640" height="360" fill="#ffffff"/>
   <text x="32" y="48" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#101828">MUDIDI: Two-Stage Dictionary Digitization</text>
-  <text x="32" y="72" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0479a8">EMNLP 2026 · Scanned Archival Pages → Faithful Transcriptions → Structured SIL Toolbox MDF</text>
+  <text x="32" y="72" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0479a8">EMNLP 2026 · Scanned Dictionary Pages → Faithful Transcriptions → Structured SIL Toolbox MDF</text>
 
   <!-- Connecting arrows -->
   <line x1="176" y1="168" x2="218" y2="168" stroke="#0479a8" stroke-width="2.2"/>
