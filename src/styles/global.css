@@ -835,7 +835,7 @@ hr {
 }
 
 .intro-cta--secondary {
-  border-color: var(--color-border);
+  border-color: var(--color-border-strong);
   background: var(--color-surface);
   box-shadow: none;
 }
@@ -843,7 +843,8 @@ hr {
 .intro-cta:hover,
 .intro-cta:focus-visible {
   color: var(--color-link-hover);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-link);
+  background: var(--color-elevated);
   text-decoration: none;
   transform: translateY(-1px);
 }
