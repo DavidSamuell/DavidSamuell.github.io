@@ -9,11 +9,11 @@ heroAlt: "NusaBERT encoder architecture serving Indonesian, Javanese, Sundanese,
 
 Indonesia is home to more than **700 living languages and dialects**. While standard Bahasa Indonesia serves as the national lingua franca, most speakers communicate daily in regional languages—such as Javanese (68.2M speakers), Sundanese (32.4M), Madurese (7.8M), Minangkabau (4.9M), or Buginese (4.4M)—often code-mixing them with Indonesian and English.
 
-Yet Indonesian NLP has long been caught between two imperfect options. Monolingual Indonesian encoders like **IndoBERT** perform well on standard Bahasa Indonesia but degrade on regional languages and colloquial code-mixing. Massive multilingual encoders like **mBERT** and **XLM-R** spread capacity across 100+ languages and allocate so little representation to Indonesia's low-resource languages that classical TF-IDF + Logistic Regression baselines still beat them on NusaWrites.
+Yet Indonesian NLP has long been caught between two imperfect options. Monolingual Indonesian encoders like **IndoBERT** perform well on standard Bahasa Indonesia but degrade on regional languages and colloquial code-mixing. Massive multilingual encoders like **mBERT** and **XLM-R** spread capacity across 100+ languages and allocate so little representation to Indonesia's low-resource languages that classical BoW/TF-IDF + Logistic Regression baselines still beat them on NusaWrites.
 
-With the [LazarusNLP](https://huggingface.co/LazarusNLP) team (Wilson Wongso, Steven Limcorn, Ananto Joyoadikusumo, and myself), we built **[NusaBERT](https://aclanthology.org/2025.sealp-1.2/)** (SEALP @ COLING 2025) to close this gap directly. Instead of pretraining from scratch on scarce regional text, we extended `IndoBERT`'s WordPiece vocabulary by **1,511 regional tokens** (30,521 → 32,032), initialized the new rows using the mean of existing embeddings, and ran **500,000 steps of RoBERTa-style continued pretraining** across **28.4M documents in 13 languages** on a single GPU.
+With the [LazarusNLP](https://huggingface.co/LazarusNLP) team (Wilson Wongso, Steven Limcorn, Ananto Joyoadikusumo, and myself), we built **[NusaBERT](https://aclanthology.org/2025.sealp-1.2/)** (SEALP @ COLING 2025) to close this gap directly. Instead of pretraining from scratch on scarce regional text, we extended `IndoBERT`'s WordPiece vocabulary by **1,511 non-overlapping tokens** (30,521 → 32,032), initialized the new rows from the mean of existing embeddings, and ran **500,000 steps of RoBERTa-style continued pretraining** across **28.4M documents in 13 languages** on a single GPU.
 
-The resulting `NusaBERT-base` (111M) and `NusaBERT-large` (337M) checkpoints set new state-of-the-art marks on **NusaX** (82.6% macro-F1), **NusaTranslation**, **NusaParagraph Rhetoric**, and **IndoNLU sequence labeling** (84.09%), while clarifying exactly where neural encoders still trail classical baselines.
+The resulting `NusaBERT-base` (111M) and `NusaBERT-large` (337M) checkpoints consistently improve regional NLU over IndoBERT, with **`NusaBERT-large`** setting new state-of-the-art marks on **NusaX** (82.6% macro-F1), **NusaTranslation**, **NusaParagraph Rhetoric**, and **IndoNLU sequence labeling** (84.09%), while clarifying exactly where neural encoders still trail classical baselines.
 
 ## Why Standard Indonesian Encoders Fall Short on Regional Languages
 
@@ -27,40 +27,40 @@ The practical alternative is clear: **preserve IndoBERT's pretrained Indonesian 
 
 ## Expanding IndoBERT's Vocabulary Without Wrecking Existing Representations
 
-Our method builds on **PhayaThaiBERT** (Sriwirote et al., 2023), which adapted Thai WangchanBERTa to handle unassimilated English loanwords. Because Indonesian and its targeted regional languages already share the **Latin alphabet**—unlike Thai, where WangchanBERTa lacked Latin-script subwords—we modified PhayaThaiBERT's approach in two key ways.
+Our method builds on **PhayaThaiBERT** (Sriwirote et al., 2023), which adapted Thai WangchanBERTa to handle unassimilated English loanwords. Because Indonesian and its targeted regional languages already share the **Latin alphabet**—unlike Thai, where WangchanBERTa lacked Latin-script subwords—we modified PhayaThaiBERT's approach in two key ways: (1) training a fresh regional WordPiece tokenizer rather than transplanting tokens from XLM-R, and (2) replacing PhayaThaiBERT's multi-stage training schedule with straightforward RoBERTa-style continued pretraining.
 
 ### Training a Regional WordPiece Tokenizer (Without CulturaX Indonesian)
 
-Rather than transplanting thousands of non-overlapping tokens from XLM-R (which would bloat the embedding matrix and parameter count), we trained a **new WordPiece tokenizer** modeled on IndoBERT's tokenizer directly on our multilingual regional corpus and kept only the non-overlapping tokens.
+Rather than transplanting thousands of non-overlapping tokens from XLM-R (which would bloat the embedding matrix and parameter count), we trained a **new WordPiece tokenizer** modeled on IndoBERT's tokenizer directly on our multilingual regional corpus and merged only the non-overlapping tokens into IndoBERT's vocabulary.
 
 Two design choices drove the final vocabulary:
 
-- **Excluding CulturaX Indonesian from tokenizer training.** Indonesian makes up 84.1% of our 28.4M-document pretraining corpus. Including CulturaX's 23.9M Indonesian documents in tokenizer training would have overwhelmed the regional subword statistics. We excluded CulturaX Indonesian and kept only the much smaller Indonesian Wikipedia subset so genuinely missing Indonesian terms could still appear.
+- **Excluding CulturaX Indonesian from tokenizer training.** Indonesian makes up 84.1% of our 28.4M-document pretraining corpus (`23.9M` documents across CulturaX and Wikipedia, dominated by CulturaX). Including CulturaX Indonesian in tokenizer training would have overwhelmed the regional subword statistics. We excluded CulturaX Indonesian and kept only the much smaller Indonesian Wikipedia subset so genuinely missing Indonesian terms could still appear.
 - **Setting the target vocabulary size to 10,000.** Earlier adaptation studies (Csaki et al., 2023; Typhoon) recommended a 5,000-token target. In our preliminary runs, a 5,000-token tokenizer overlapped so heavily with IndoBERT's vocabulary that almost no new tokens remained. Increasing the target to **10,000** produced **1,511 new, non-overlapping tokens**, growing IndoBERT's vocabulary from **30,521 to 32,032** (+4.95%) with minimal parameter overhead (`111M` for base, `337M` for large).
 
 ### Initializing New Embeddings Without Destabilizing the Backbone
 
-Appending 1,511 randomly initialized rows to a pretrained embedding matrix of shape `V × d` injects out-of-distribution norms and gradients that can disrupt pretrained transformer weights early in continued pretraining.
+Appending 1,511 near-zero random rows to a pretrained embedding matrix can distort the output softmax and destabilize pretrained transformer weights early in continued pretraining (Hewitt, 2021, which motivates matching pretrained embedding statistics via the empirical mean and covariance `N(μ, αΣ)`).
 
-Following Hewitt (2021), we started from IndoBERT's **phase-one checkpoints** (`IndoBERT-base` and `IndoBERT-large`), kept all existing weights and the original BERT architecture unchanged, and initialized every new token embedding to the **mean of the existing word embeddings**:
+Starting from IndoBERT's **phase-one checkpoints** (`IndoBERT-base` and `IndoBERT-large`), we kept the standard BERT architecture unchanged, merged the 1,511 non-overlapping tokens directly into the WordPiece vocabulary (`vocab.txt`—important because `tokenizer.add_tokens()` registers standalone `AddedToken` entries instead of WordPiece `##` continuation subwords), and initialized the new embedding rows from the **mean of the existing word embeddings** (note that in recent Hugging Face `transformers`, `resize_token_embeddings(..., mean_resizing=True)` also supports Hewitt's multivariate-normal initialization out of the box):
 
 ```python
 import torch
 from transformers import AutoModelForMaskedLM, AutoTokenizer
 
-model_name = "indobenchmark/indobert-large-p1"
-tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = AutoModelForMaskedLM.from_pretrained(model_name)
+# After merging the 1,511 non-overlapping WordPiece tokens into vocab.txt
+tokenizer = AutoTokenizer.from_pretrained("./nusabert-extended-tokenizer")
+model = AutoModelForMaskedLM.from_pretrained("indobenchmark/indobert-large-p1")
 
-old_vocab_size = len(tokenizer)  # 30,521
-num_added = tokenizer.add_tokens(new_regional_tokens)  # +1,511 -> 32,032
+old_vocab_size = model.get_input_embeddings().weight.shape[0]
+new_vocab_size = len(tokenizer)  # 32,032
 
-# Initialize new rows with the mean of pretrained embeddings (Hewitt, 2021)
+# Paper setup: initialize new rows from the mean of existing embeddings
 with torch.no_grad():
     old_embeddings = model.get_input_embeddings().weight.data
     mean_embedding = old_embeddings.mean(dim=0)
 
-    model.resize_token_embeddings(old_vocab_size + num_added)
+    model.resize_token_embeddings(new_vocab_size, mean_resizing=False)
     model.get_input_embeddings().weight.data[old_vocab_size:] = mean_embedding
 ```
 
@@ -93,7 +93,7 @@ Both runs converged cleanly: after 500,000 steps, `NusaBERT-base` reached **1.48
 
 ## Benchmark Results: Indonesian, Regional, and Multicultural Evaluation
 
-We evaluated NusaBERT on four suites—**IndoNLU**, **NusaX**, **NusaWrites**, and **IndoRobusta-Blend**—matching each benchmark's fine-tuning setup (max sequence length 128 for IndoNLU, NusaX, and NusaTranslation; 512 for NusaParagraph; early stopping on validation macro-F1 or CoNLL F1) and comparing directly against published baseline scores.
+We evaluated NusaBERT on four suites—**IndoNLU**, **NusaX**, **NusaWrites**, and **IndoRobusta-Blend**—matching each benchmark's fine-tuning setup (max sequence length 128 for IndoNLU, NusaX, and NusaTranslation; 512 for NusaParagraph; up to 100 epochs with early stopping at LR `1e-5`/`2e-5` and batch `32`/`16` for sentence/multi-label tasks, and 10 epochs at `2e-5` / batch `16` for token labeling) and comparing directly against published baseline scores.
 
 ### Standard Indonesian NLU (IndoNLU)
 
@@ -109,9 +109,9 @@ IndoNLU tests whether multilingual adaptation erodes standard Bahasa Indonesia p
 | **NusaBERT-base** | 76.10 | 87.46 | 91.26 | 89.80 | 76.77 | 84.28 | 95.77 | 96.02 | 72.93 | 82.29 | 79.86 |
 | **NusaBERT-large** | 78.90 | 87.36 | 92.13 | 93.18 | 82.64 | 86.84 | **96.89** | **96.76** | **79.86** | **85.12** | **84.09** |
 
-*IndoNLU macro-F1 (%). Cls. μ averages all 5 classification tasks; Seq. μ averages all 7 sequence labeling tasks (including TermA, KEPS, and FacQA). Bold marks the full-benchmark best in Table 1 (IndoBERT-large p2 leads EmoT at 79.47; IndoBERT-lite-large p2 leads WReTE at 85.41; XLM-R-large leads FacQA at 74.61).*
+*IndoNLU macro-F1 (%). Cls. μ averages all 5 classification tasks; Seq. μ averages all 7 sequence labeling tasks (including TermA, KEPS, and FacQA). Bold marks the full-benchmark best in Table 1 (`NusaBERT-large` also leads KEPS at 71.53—5 of 7 sequence-labeling tasks; IndoBERT-large p2 leads EmoT at 79.47 and TermA at 92.14; IndoBERT-lite-large p2 leads WReTE at 85.41; XLM-R-large leads FacQA at 74.61).*
 
-The outcome splits sharply by task family: **classification slips 1–2 points** (`−1.13` for base, `−1.59` for large, mainly on aspect-based sentiment tasks CASA/HoASA and a ~5-point drop on SmSA for large), whereas **sequence labeling jumps by 2–3 points** (`+2.39` for base, `+2.88` for large). `NusaBERT-large` reaches **84.09%**, beating `XLM-R-large` by **+2.17** points with standout gains on POS tagging (`BaPOS`: +6.41) and NER (`NERP`: +5.87).
+The outcome splits sharply by task family: **classification slips 1–2 points** (`−1.13` for base, `−1.59` for large, mainly on aspect-based sentiment tasks CASA/HoASA and a ~5-point drop on SmSA for large), whereas **sequence labeling jumps by 2–3 points** (`+2.39` for base, `+2.88` for large). `NusaBERT-large` reaches **84.09%** (+2.88 over `IndoBERT-large`, with standout gains on `BaPOS`: +6.41 and `NERP`: +5.87), also beating `XLM-R-large` (`81.93%`) by **+2.16** points (`+2.17` unrounded; `+9.73` on `BaPOS`, `+6.60` on `NERP`).
 
 ### Regional Sentiment Analysis (NusaX)
 
@@ -151,18 +151,18 @@ Both NusaBERT sizes outperform IndoBERT (`+1.3` for base, `+2.6` for large). **`
 | **NusaBERT-base** | 67.18 | 51.34 | 83.32 | 56.54 | 77.07 |
 | **NusaBERT-large** | 71.82 | **53.06** | 85.08 | **61.40** | **79.54** |
 
-*NusaWrites macro-F1 (%) averaged across all languages per task. Baseline results from Cahyawijaya et al. (2023b).*
+*NusaWrites macro-F1 (%) averaged across all languages per task. Baseline results from Cahyawijaya et al. (2023b); classical rows average Bag-of-Words and TF-IDF variants (TF-IDF Logistic Regression alone reaches 79.86% on NusaP Emotion and 89.00% on NusaP Topic).*
 
-On **NusaTranslation**, `NusaBERT-large` is state-of-the-art on both Emotion (**61.40%**, +3.61 over `IndoBERT-large`) and Sentiment (**79.54%**, +2.14), showing cross-lingual transfer to unseen low-resource languages like Musi (`mui`: 53.22 → 60.06 on Emotion) and Rejang (`rej`: 40.19 → 54.47).
+On **NusaTranslation**, `NusaBERT-large` is state-of-the-art on both Emotion (**61.40%**, +3.61 unrounded over `IndoBERT-large`) and Sentiment (**79.54%**, +2.14), showing cross-lingual transfer to unseen low-resource languages like Musi (`mui`: 53.22 → 60.06 on Emotion) and Rejang (`rej`: 40.19 → 54.47).
 
-On **NusaParagraph**, `NusaBERT-large` sets a new best on **Rhetorical Mode** (**53.06%**, recovering `+21.30` points over an `IndoBERT-large` baseline that had collapsed to single-digit F1 on Betawi, Batak, and Buginese) and outperforms every neural encoder on **Emotion** (**71.82%**, +9.18 over `IndoBERT-large`). Yet **Logistic Regression** still tops NusaParagraph Emotion (78.23%) and Topic (87.67%), where NusaBERT slips slightly below IndoBERT (`−2.55` base, `−0.33` large).
+On **NusaParagraph**, `NusaBERT-large` sets a new best on **Rhetorical Mode** (**53.06%**, recovering `+21.30` unrounded over an `IndoBERT-large` baseline that had collapsed to single-digit F1 on Betawi, Batak, and Buginese) and outperforms every neural encoder on **Emotion** (**71.82%**, +9.18 unrounded over `IndoBERT-large`). Yet **Logistic Regression** still tops NusaParagraph Emotion (78.23%) and Topic (87.67%), where NusaBERT slips slightly below IndoBERT (`−2.55` base, `−0.33` large).
 
 ### Zero-Shot Code-Mixing Robustness (IndoRobusta-Blend)
 
-Evaluating Indonesian fine-tuned models zero-shot on synthetically code-mixed EmoT and SmSA test sets (`R = 0.4`, mixing `eng`, `jav`, `msa`, `sun`) shows a task-dependent pattern:
+Evaluating Indonesian fine-tuned models zero-shot on synthetically code-mixed EmoT and SmSA test sets (`R = 0.4`, mixing `eng`, `jav`, `msa`, `sun`) highlights why both drop (`Δ` accuracy) and raw accuracy matter:
 
-- **SmSA (sentiment):** `NusaBERT-base` is the **most robust model tested**, cutting mean accuracy drop (Δ accuracy, lower is better) from IndoBERT-base's **3.00%** to **1.90%** (lowest drop on English `0.60%`, Javanese `2.80%`, and Sundanese `1.80%`), while `NusaBERT-large` improves over IndoBERT-large (`3.20% → 2.50%`).
-- **EmoT (emotion):** Both NusaBERT models show larger relative drops than IndoBERT (`14.03%` base and `10.85%` large vs. `10.19%` and `10.23%`). However, in raw code-mixed accuracy (Appendix F), `NusaBERT-large` starts from a stronger Indonesian baseline (`78.18%` vs. `75.53%`) and posts the **highest overall code-mixed accuracy on EmoT at 69.50%** (ahead of `XLM-R-large` at 68.37% and `IndoBERT-large` at 67.35%).
+- **SmSA (sentiment):** `NusaBERT-base` has the **smallest accuracy drop** (`Δ` accuracy, lower is better), cutting mean drop from IndoBERT-base's **3.00%** to **1.90%** (lowest drop on English `0.60%`, Javanese `2.80%`, and Sundanese `1.80%`), while `NusaBERT-large` improves over IndoBERT-large (`3.20% → 2.50%`). In raw code-mixed accuracy (Appendix F, Table 17), however, both NusaBERT models (`89.10%` base, `88.50%` large across the 4 code-mixed subsets) still trail `XLM-R-large` (`91.41%`) and `IndoBERT-large` (`91.00%`) because NusaBERT starts lower on clean Indonesian SmSA (`91.00%` vs. `94.20%`).
+- **EmoT (emotion):** Both NusaBERT models show larger accuracy drops (`Δ` accuracy) than IndoBERT (`14.03%` base and `10.85%` large vs. `10.19%` and `10.23%`). Yet in raw accuracy (Table 17), `NusaBERT-large` starts from a stronger Indonesian baseline (`78.18%` vs. `75.53%`) and posts the **highest accuracy on EmoT**—both across the 4 code-mixed subsets (**67.33%** vs. `65.89%` for `XLM-R-large` and `65.30%` for `IndoBERT-large`) and in the 5-way Table 17 average including clean Indonesian (**69.50%** vs. `68.37%` and `67.35%`).
 
 Consistent with Adilazuarda et al. (2022), resilience is strongest against Indonesian–English code-mixing, reflecting the prevalence of English loanwords in web and Wikipedia pretraining text.
 
@@ -185,13 +185,13 @@ To separate vocabulary effects from continued pretraining, we measured each regi
 | NusaP Rhetoric | 11.63 | 1.750 | **1.724** | +3.42 | +21.30 |
 | NusaP Emotion | 11.41 | 1.771 | **1.747** | +0.06 | +9.18 |
 
-*Combined tokenizer analysis from Table 4 and Table 11 of the paper.*
+*Combined tokenizer analysis from Table 4 and Table 11 of the paper (Δ columns reflect unrounded per-language macro-F1 averages from Appendix D).*
 
 Expanding the vocabulary by just **4.95%** accounts for **6.83% to 11.63% of all tokens** across regional benchmarks and reduces fertility on 5 of 6 datasets. Still, token coverage is not the sole driver: NusaT Sentiment improved by ~2 points despite identical fertility (`2.150`), while NusaP Topic regressed slightly despite `11.26%` new tokens and lower fertility (`1.761 → 1.743`). Vocabulary expansion cleans up the input space, but continued MLM pretraining does heavy lifting of its own.
 
 ### 3. Scaling Base vs. Large Pays Off Disproportionately
 
-`NusaBERT-large` (337M) benefited far more consistently from multilingual adaptation than `NusaBERT-base` (111M). On NusaX, `NusaBERT-base` gained `+1.3` overall yet dipped slightly on a few individual languages—including some seen during pretraining—whereas `NusaBERT-large` gained `+2.6` and transferred cleanly to unseen languages (Madurese `+5.3`, Ngaju `+1.9`). On NusaParagraph, the gap was even starker: `+21.30` vs. `+3.42` on Rhetoric and `+9.18` vs. `+0.06` on Emotion. Absorbing 12 regional languages crowds a 111M encoder; the 337M backbone accommodates the extra diversity with far less interference.
+`NusaBERT-large` (337M) benefited far more consistently from multilingual adaptation than `NusaBERT-base` (111M). On NusaX, `NusaBERT-base` gained `+1.3` overall yet regressed on 6 of 12 individual languages vs. `IndoBERT-base` (carrying its average gain mainly via `sun` `+7.7` and `eng` `+4.6`), whereas `NusaBERT-large` improved on **11 of 12** languages (dipping only on English `87.3 → 84.6`) and transferred cleanly to unseen languages (Madurese `+5.3`, Ngaju `+1.9`). On NusaParagraph, the gap was even starker: `+21.30` vs. `+3.42` on Rhetoric and `+9.18` vs. `+0.06` on Emotion. Absorbing 12 regional languages crowds a 111M encoder; the 337M backbone accommodates the extra diversity with far less interference.
 
 ### 4. Where Classical Baselines Still Win—and What Comes Next
 
@@ -205,6 +205,7 @@ All NusaBERT checkpoints, tokenizers, and evaluation scripts are openly released
 
 - **Paper (SEALP @ COLING 2025):** [ACL Anthology · 2025.sealp-1.2](https://aclanthology.org/2025.sealp-1.2/)
 - **Code & Scripts:** [github.com/LazarusNLP/NusaBERT](https://github.com/LazarusNLP/NusaBERT)
+- **Base Checkpoint (111M):** [huggingface.co/LazarusNLP/NusaBERT-base](https://huggingface.co/LazarusNLP/NusaBERT-base)
 - **Large Checkpoint (337M):** [huggingface.co/LazarusNLP/NusaBERT-large](https://huggingface.co/LazarusNLP/NusaBERT-large)
 - **LazarusNLP Organization:** [huggingface.co/LazarusNLP](https://huggingface.co/LazarusNLP)
 
