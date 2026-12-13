@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="About" description="Background, experience, education, and research interests of David Samuel.">
+  <header class="page-header">
+    <h1 class="page-header__title">About</h1>
+    <p class="page-header__lead">
+      AI/ML engineer and NLP researcher based in {SITE.location}, focused on on-device speech and low-resource language technology.
+    </p>
+  </header>
+
+  <div class="prose">
+    <p>
+      I work across applied speech engineering and academic NLP research. By day, I build and ship production on-device ASR, TTS, and RAG systems; on the side, I collaborate on open multilingual research for under-resourced and regional languages.
+    </p>
+
+    <h2>Experience</h2>
+    <ul>
+      <li>
+        <strong>Lead AI Engineer — <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a></strong><br />
+        Building production on-device ASR and TTS across English, Indonesian, Swahili, and Colombian Spanish, alongside LLM/RAG systems and the MLOps pipelines behind them.
+      </li>
+      <li>
+        <strong>Research Contributor — <a href={SITE.socials.lazarus} target="_blank" rel="noopener noreferrer">LazarusNLP</a></strong><br />
+        Training open Indonesian and regional language models (including NusaBERT) and participating in shared tasks such as SemEval-2025 (1st place, Sundanese track).
+      </li>
+    </ul>
+
+    <h2>Education</h2>
+    <ul>
+      <li>
+        <strong>MSc in Information Technology (Artificial Intelligence)</strong> — The University of Melbourne
+      </li>
+    </ul>
+
+    <h2>Research Interests</h2>
+    <ul>
+      <li>Low-resource NLP and extremely low-resource machine translation</li>
+      <li>Multilingual document understanding and archival dictionary digitization</li>
+      <li>On-device speech recognition (ASR) and synthesis (TTS) for child literacy</li>
+      <li>Retrieval-augmented generation (RAG) and parameter-efficient LLM fine-tuning</li>
+    </ul>
+
+    <h2>Contact &amp; Links</h2>
+    <p>
+      Happy to talk about speech technology, low-resource machine translation, document AI, or anything NLP.
+    </p>
+    <div class="resource-links">
+      <a class="resource-link" href={`mailto:${SITE.email}`}>Email ({SITE.email})</a>
+      <a class="resource-link" href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="resource-link" href={SITE.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="resource-link" href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">Hugging Face</a>
+    </div>
+  </div>
+</BaseLayout>

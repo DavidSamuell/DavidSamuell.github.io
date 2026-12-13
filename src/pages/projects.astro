@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROJECTS } from '../data/projects';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="Projects" description="Selected open-source software, speech systems, and NLP tooling by David Samuel.">
+  <header class="page-header">
+    <h1 class="page-header__title">Projects &amp; Open Source</h1>
+    <p class="page-header__lead">
+      Production speech systems, open multilingual NLP frameworks, and developer tooling. Browse more repositories on <a href={SITE.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a> and checkpoints on <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">Hugging Face</a>.
+    </p>
+  </header>
+
+  <section aria-label="Selected projects">
+    {PROJECTS.map((project) => (
+      <article class="project-card">
+        <div class="project-card__header">
+          <h2 class="project-card__title">{project.name}</h2>
+          <span class="pub-item__venue">{project.tagline}</span>
+        </div>
+        <p class="project-card__desc">{project.description}</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div class="tag-list">
+            {project.tags.map((tag) => (
+              <span class="tag-pill">{tag}</span>
+            ))}
+          </div>
+          <div class="resource-links">
+            {project.links.map((link) => (
+              <a class="resource-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

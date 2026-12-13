@@ -1,0 +1,184 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { formatDate } from '../utils/date';
+
+const allArticles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const featuredArticle = allArticles.find((a) => a.data.featured) ?? allArticles[0];
+const otherArticles = allArticles.filter((a) => a.id !== featuredArticle?.id).slice(0, 3);
+
+const recentNotes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <section class="intro" aria-labelledby="intro-heading">
+    <div class="intro__copy">
+      <h1 id="intro-heading" class="intro__headline">Hello, I&apos;m {SITE.fullName}</h1>
+      <p>
+        I am an AI/ML engineer in Melbourne working on speech and language technology, with a focus on low-resource languages. I build production on-device ASR and TTS systems by day and publish NLP research on the side.
+      </p>
+      <p>
+        Currently, I am Lead AI Engineer at <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a>, shipping on-device speech models across English, Indonesian, Swahili, and Colombian Spanish alongside LLM/RAG systems and MLOps pipelines. I also hold an MSc in Information Technology (AI) from The University of Melbourne.
+      </p>
+      <p>
+        I am part of <a href={SITE.socials.lazarus} target="_blank" rel="noopener noreferrer">LazarusNLP</a>, where we train Indonesian and regional language models. My research covers low-resource NLP, multilingual document understanding, RAG, and parameter-efficient fine-tuning—including work published at EMNLP, EACL, COLING, and SemEval.
+      </p>
+      <p>
+        You can browse my models and datasets on <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">Hugging Face</a> or reach me via <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> and <a href={`mailto:${SITE.email}`}>email</a>.
+      </p>
+
+      <div class="intro-actions">
+        <a class="intro-cta intro-cta--secondary" href="/research/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          </svg>
+          <span>Research</span>
+        </a>
+        <a class="intro-cta" href="/about/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18M5 7h12l2 2-2 2H5V7zm2 6h12l-2 2 2 2H7v-4z" />
+          </svg>
+          <span>About Me</span>
+        </a>
+        <a class="intro-cta intro-cta--secondary" href="/projects/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2.5-9-3 12" />
+          </svg>
+          <span>Projects</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="intro__portrait">
+      <img
+        src="/images/profile.jpg"
+        alt="Portrait of David Samuel"
+        width="200"
+        height="200"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+  </section>
+
+  <div class="rss-row">
+    <a href="/rss.xml">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="6.18" cy="17.82" r="2.18" />
+        <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z" />
+      </svg>
+      <span>RSS Feed</span>
+    </a>
+    <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="9" cy="10" r="1" fill="currentColor" />
+        <circle cx="15" cy="10" r="1" fill="currentColor" />
+        <path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2" />
+      </svg>
+      <span>Hugging Face Models &amp; Datasets</span>
+    </a>
+  </div>
+
+  <section aria-labelledby="recent-writing-heading">
+    <h2 id="recent-writing-heading" class="section-heading">Recent Articles and Notes</h2>
+    <p class="section-sub">
+      See <a href="/blog/">Blog Archive</a> and <a href="/notes/">Quick Notes</a> for all entries, or view <a href="/research/">Publications</a>.
+    </p>
+
+    <div class="recent-writing__grid">
+      <section class="latest-posts" aria-labelledby="latest-articles-title">
+        <div class="column-header">
+          <h3 id="latest-articles-title" class="column-header__title">Latest Articles</h3>
+          <span class="column-header__rule" aria-hidden="true"></span>
+        </div>
+
+        {featuredArticle && (
+          <article class="post-entry post-entry--featured">
+            {featuredArticle.data.heroImage && (
+              <a class="post-hero-image" href={`/blog/${featuredArticle.id}/`} style="display: block;">
+                <img
+                  src={featuredArticle.data.heroImage}
+                  alt={featuredArticle.data.heroAlt ?? featuredArticle.data.title}
+                  width="640"
+                  height="360"
+                  style="aspect-ratio: 16 / 9;"
+                  loading="eager"
+                  decoding="async"
+                />
+              </a>
+            )}
+            <div class="post-details">
+              <a class="post-entry__title" href={`/blog/${featuredArticle.id}/`}>
+                {featuredArticle.data.title}
+              </a>
+              <time class="post-date" datetime={featuredArticle.data.date.toISOString()}>
+                {formatDate(featuredArticle.data.date)}
+              </time>
+              <p class="post-description">{featuredArticle.data.description}</p>
+            </div>
+          </article>
+        )}
+
+        {otherArticles.map((article) => (
+          <article class="post-entry">
+            {article.data.heroImage && (
+              <a class="post-hero-image" href={`/blog/${article.id}/`}>
+                <img
+                  src={article.data.heroImage}
+                  alt={article.data.heroAlt ?? article.data.title}
+                  width="120"
+                  height="80"
+                  style="aspect-ratio: 3 / 2;"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            )}
+            <div class="post-details">
+              <a class="post-entry__title" href={`/blog/${article.id}/`}>
+                {article.data.title}
+              </a>
+              <time class="post-date" datetime={article.data.date.toISOString()}>
+                {formatDate(article.data.date)}
+              </time>
+              <p class="post-description">{article.data.description}</p>
+            </div>
+          </article>
+        ))}
+
+        <div class="more-posts">
+          <a class="more-posts__link" href="/blog/">More articles</a>
+        </div>
+      </section>
+
+      <aside class="quick-notes" aria-labelledby="quick-notes-title">
+        <div class="column-header">
+          <h3 id="quick-notes-title" class="column-header__title">Quick Notes</h3>
+          <span class="column-header__rule" aria-hidden="true"></span>
+        </div>
+
+        {recentNotes.map((note) => (
+          <article class="quick-note-entry">
+            <time class="quick-note-entry__date" datetime={note.data.date.toISOString()}>
+              {formatDate(note.data.date)}
+            </time>
+            <a class="quick-note-entry__title" href={`/notes/${note.id}/`}>
+              {note.data.title}
+            </a>
+            <p class="quick-note-entry__description">{note.data.description}</p>
+          </article>
+        ))}
+
+        <div class="more-posts">
+          <a class="more-posts__link" href="/notes/">More notes</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

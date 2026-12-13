@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/date';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const byYear = new Map<number, typeof notes>();
+for (const note of notes) {
+  const year = note.data.date.getUTCFullYear();
+  const list = byYear.get(year) ?? [];
+  list.push(note);
+  byYear.set(year, list);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<BaseLayout title="Quick Notes" description="Short technical observations on low-resource NLP, speech evaluation, VLMs, and coding-agent workflows.">
+  <header class="page-header">
+    <h1 class="page-header__title">Quick Notes</h1>
+    <p class="page-header__lead">
+      Short technical observations, experiments, and tooling takeaways. For deeper dives, see the <a href="/blog/">Blog Archive</a>.
+    </p>
+  </header>
+
+  {years.map((year) => (
+    <section class="year-group" aria-labelledby={`notes-${year}`}>
+      <h2 id={`notes-${year}`} class="year-group__heading">{year}</h2>
+      <ul class="archive-list">
+        {(byYear.get(year) ?? []).map((note) => (
+          <li class="archive-item">
+            <div class="archive-item__top">
+              <a class="archive-item__title" href={`/notes/${note.id}/`}>
+                {note.data.title}
+              </a>
+              <time class="archive-item__date" datetime={note.data.date.toISOString()}>
+                {formatDate(note.data.date)}
+              </time>
+            </div>
+            <p class="archive-item__desc">{note.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

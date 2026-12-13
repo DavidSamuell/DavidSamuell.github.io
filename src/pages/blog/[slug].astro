@@ -1,0 +1,99 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { estimateReadingTime, formatDate } from '../../utils/date';
+
+export async function getStaticPaths() {
+  const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      related: articles.filter((a) => a.id !== article.id).slice(0, 2),
+    },
+  }));
+}
+
+const { article, related } = Astro.props;
+const { Content, headings } = await render(article);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const readTime = estimateReadingTime(article.body);
+const articleUrl = new URL(`/blog/${article.id}/`, SITE.url).toString();
+const year = article.data.date.getUTCFullYear();
+const citation = `Setiawan, David Samuel (${year}). "${article.data.title}." ${SITE.fullName}. ${articleUrl}`;
+---
+
+<BaseLayout title={article.data.title} description={article.data.description} ogType="article">
+  <article>
+    <header class="page-header">
+      <h1 class="page-header__title">{article.data.title}</h1>
+      <p class="page-header__lead">{article.data.description}</p>
+      <div class="page-header__meta">
+        <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{readTime}</span>
+        {article.data.tags.length > 0 && (
+          <span class="tag-list">
+            {article.data.tags.map((tag) => (
+              <span class="tag-pill">{tag}</span>
+            ))}
+          </span>
+        )}
+      </div>
+    </header>
+
+    {article.data.heroImage && (
+      <figure style="margin-bottom: 2rem;">
+        <img
+          src={article.data.heroImage}
+          alt={article.data.heroAlt ?? article.data.title}
+          style="width: 100%; border-radius: 6px; border: 1px solid var(--color-border);"
+        />
+      </figure>
+    )}
+
+    {tocHeadings.length > 0 && (
+      <details class="article-toc" open>
+        <summary class="article-toc__summary">Table of Contents</summary>
+        <nav aria-label="Table of contents">
+          <ul class="article-toc__list">
+            {tocHeadings.map((h) => (
+              <li class={h.depth === 3 ? 'article-toc__item--sub' : undefined}>
+                <a class="article-toc__link" href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <section class="cite-share" aria-labelledby="cite-heading">
+      <h2 id="cite-heading" class="cite-share__heading">Cite This Article</h2>
+      <div class="cite-share__panel">
+        <p class="cite-share__label">Plain Text</p>
+        <pre class="cite-share__code">{citation}</pre>
+      </div>
+    </section>
+
+    {related.length > 0 && (
+      <section class="read-next" aria-labelledby="read-next-heading">
+        <h2 id="read-next-heading" class="read-next__heading">Read Next</h2>
+        <div class="read-next__grid">
+          {related.map((item) => (
+            <a class="read-next__card" href={`/blog/${item.id}/`}>
+              <span class="read-next__title">{item.data.title}</span>
+              <span class="read-next__desc">{item.data.description}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

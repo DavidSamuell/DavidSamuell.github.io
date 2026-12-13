@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PUBLICATIONS } from '../data/publications';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="Research" description="Peer-reviewed NLP and speech publications at EMNLP, EACL, COLING, SemEval, and ICACSIS.">
+  <header class="page-header">
+    <h1 class="page-header__title">Research &amp; Publications</h1>
+    <p class="page-header__lead">
+      Published work on low-resource NLP, multilingual document understanding, retrieval-augmented translation, and Indonesian &amp; regional language models. Open checkpoints and datasets are hosted on <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">Hugging Face</a>.
+    </p>
+  </header>
+
+  <section aria-label="Publications list">
+    {PUBLICATIONS.map((pub) => (
+      <article class="pub-item" id={pub.id}>
+        <div class="pub-item__header">
+          <h2 class="pub-item__title">{pub.title}</h2>
+          <div>
+            <span class="pub-item__venue">{pub.venue}</span>
+            {pub.award && <span class="pub-item__award">{pub.award}</span>}
+          </div>
+        </div>
+        <p class="pub-item__authors">{pub.authors}</p>
+        <p class="pub-item__summary">{pub.summary}</p>
+        <div class="resource-links">
+          {pub.links.map((link) => (
+            <a class="resource-link" href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <details class="bibtex-details">
+          <summary>BibTeX</summary>
+          <pre><code>{pub.bibtex}</code></pre>
+        </details>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

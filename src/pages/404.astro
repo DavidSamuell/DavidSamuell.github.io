@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="The requested page could not be found.">
+  <header class="page-header">
+    <h1 class="page-header__title">404 — Page Not Found</h1>
+    <p class="page-header__lead">
+      The page you are looking for may have been moved during the recent site revamp.
+    </p>
+  </header>
+
+  <div class="intro-actions">
+    <a class="intro-cta" href="/">Return Home</a>
+    <a class="intro-cta intro-cta--secondary" href="/blog/">Blog Archive</a>
+    <a class="intro-cta intro-cta--secondary" href="/research/">Research</a>
+  </div>
+</BaseLayout>
