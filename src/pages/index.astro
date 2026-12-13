@@ -55,25 +55,6 @@ const recentNotes = (await getCollection('notes', ({ data }) => !data.draft))
     </div>
   </section>
 
-  <div class="rss-row">
-    <a href="/rss.xml">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <circle cx="6.18" cy="17.82" r="2.18" />
-        <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z" />
-      </svg>
-      <span>RSS Feed</span>
-    </a>
-    <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="9" cy="10" r="1" fill="currentColor" />
-        <circle cx="15" cy="10" r="1" fill="currentColor" />
-        <path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2" />
-      </svg>
-      <span>Hugging Face Models &amp; Datasets</span>
-    </a>
-  </div>
-
   <section aria-labelledby="recent-writing-heading">
     <h2 id="recent-writing-heading" class="section-heading">Recent Articles and Notes</h2>
     <p class="section-sub">
