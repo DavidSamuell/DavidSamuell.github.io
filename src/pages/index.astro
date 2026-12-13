@@ -20,16 +20,16 @@ const recentNotes = (await getCollection('notes', ({ data }) => !data.draft))
     <div class="intro__copy">
       <h1 id="intro-heading" class="intro__headline">Hello, I&apos;m {SITE.fullName}</h1>
       <p>
-        I am an AI/ML engineer in Melbourne working on speech and language technology, with a focus on low-resource languages. I build production on-device ASR and TTS systems by day and publish NLP research on the side.
+        I am an Applied AI Engineer in Melbourne with 3+ years shipping generative AI and voice systems to production. As Lead AI Engineer at <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a>, I build tool-calling LLM agents, RAG pipelines, MCP tooling, release-gating evaluation harnesses, and on-device ASR/TTS across English, Indonesian, Spanish, and Swahili.
       </p>
       <p>
-        Currently, I am Lead AI Engineer at <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a>, shipping on-device speech models across English, Indonesian, Swahili, and Colombian Spanish alongside LLM/RAG systems and MLOps pipelines. I also hold an MSc in Information Technology (AI) from The University of Melbourne.
+        Alongside industry work, I am a Research Assistant at The University of Melbourne working on speech interpretability for a Timor-Leste child-language study, and previously built <a href="https://github.com/naarm-nlp/mudidi" target="_blank" rel="noopener noreferrer">MUDIDI</a> for archival dictionary digitization.
       </p>
       <p>
-        I am part of <a href={SITE.socials.lazarus} target="_blank" rel="noopener noreferrer">LazarusNLP</a>, where we train Indonesian and regional language models. My research covers low-resource NLP, multilingual document understanding, RAG, and parameter-efficient fine-tuning—including work published at EMNLP, EACL, COLING, and SemEval.
+        I also collaborate with <a href={SITE.socials.lazarus} target="_blank" rel="noopener noreferrer">LazarusNLP</a> on Indonesian and regional language models. My research spans low-resource NLP, RAG, and multimodal document understanding—including first-author papers at EMNLP 2026 (main conference) and LoResMT @ EACL 2026, plus COLING 2025 and SemEval-2025.
       </p>
       <p>
-        You can browse my models and datasets on <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">Hugging Face</a> or reach me via <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> and <a href={`mailto:${SITE.email}`}>email</a>.
+        Browse my models and datasets on <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">Hugging Face</a>, or connect on <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> and <a href={`mailto:${SITE.email}`}>email</a>.
       </p>
 
       <div class="intro-actions">

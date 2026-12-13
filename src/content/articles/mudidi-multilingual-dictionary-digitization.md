@@ -10,7 +10,7 @@ featured: true
 
 Many of the richest lexical resources for low-resource and endangered languages still exist only as scanned, multi-column print dictionaries. Turning those scans into machine-readable lexicons is a bottleneck for downstream machine translation, morphological analysis, and community language tools.
 
-In our EMNLP 2026 paper, **[MUDIDI: A Two-Stage Framework for Multilingual Dictionary Digitization with Language Models](https://arxiv.org/abs/2606.09435)**, we explore how to convert scanned dictionary pages into faithful transcriptions and structured **SIL Toolbox MDF** (Multi-Dictionary Formatter) records.
+In our EMNLP 2026 (main conference) paper, **[MUDIDI: A Two-Stage Framework for Multilingual Dictionary Digitization with Language Models](https://arxiv.org/abs/2606.09435)**, we explore how to convert scanned dictionary pages into faithful transcriptions and structured **SIL Toolbox MDF** (Multi-Dictionary Formatter) records. Across a 30-dictionary benchmark, our best LLM setup reached **0.04 character error rate (CER)** compared to **0.26** for the best commercial OCR baseline (Mathpix).
 
 ## Why single-pass OCR + parsing breaks down
 

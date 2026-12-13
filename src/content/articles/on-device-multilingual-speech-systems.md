@@ -9,7 +9,7 @@ heroAlt: "Speech waveform flowing into on-device streaming ASR and TTS blocks"
 
 Running speech recognition (ASR) and text-to-speech (TTS) directly on consumer mobile devices introduces constraints that rarely show up in cloud benchmarks: tight memory budgets, cold-start latency, intermittent connectivity, and diverse child speech acoustics.
 
-At [Bookbot](https://huggingface.co/bookbot), I work on on-device ASR and TTS across **English, Indonesian, Swahili, and Colombian Spanish**, alongside the LLM/RAG services and MLOps pipelines that support them.
+At [Bookbot](https://huggingface.co/bookbot), I work on on-device ASR and TTS across **English, Indonesian, Swahili, and Colombian Spanish**, alongside the LLM/RAG services, release-gating evaluation harnesses, and MLOps pipelines that support them. Using a multi-stage LLM-as-judge labelling pipeline over 1,400+ hours of noisy production audio to build a 400+ hour labelled dataset, our phoneme recognition model cut error rate from **21.7% to 11.3%** (48% relative) on Bookbot’s human-annotated children’s reading test set.
 
 ## What matters most on-device
 

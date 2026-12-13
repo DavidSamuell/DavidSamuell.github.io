@@ -9,7 +9,7 @@ heroAlt: "NusaBERT encoder architecture serving Indonesian, Javanese, Sundanese,
 
 Indonesia is home to over 700 living languages, yet most Indonesian NLP models are trained almost exclusively on standard Bahasa Indonesia. When applied to regional languages such as Javanese, Sundanese, Minangkabau, or Batak—or code-switched local text—standard tokenizers fragment words aggressively and representations degrade.
 
-With the [LazarusNLP](https://huggingface.co/LazarusNLP) team, we introduced **[NusaBERT](https://github.com/LazarusNLP/NusaBERT)** (COLING 2025) to bridge this gap without throwing away strong Indonesian language understanding.
+With the [LazarusNLP](https://huggingface.co/LazarusNLP) team, we introduced **[NusaBERT](https://github.com/LazarusNLP/NusaBERT)** (SEALP @ COLING 2025), extending IndoBERT to **13 regional Indonesian languages** and setting new best results across regional-language benchmarks without throwing away strong Indonesian language understanding.
 
 ## Vocabulary expansion and continued pretraining
 
