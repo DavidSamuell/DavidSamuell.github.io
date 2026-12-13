@@ -19,7 +19,6 @@ npm run preview
 ## Content
 
 - **Articles:** `src/content/articles/*.md`
-- **Quick Notes:** `src/content/notes/*.md`
 - **Publications:** `src/data/publications.ts`
 - **Projects:** `src/data/projects.ts`
 - **Site metadata:** `src/data/site.ts`

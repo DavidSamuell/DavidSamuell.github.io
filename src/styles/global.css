@@ -1435,6 +1435,18 @@ hr {
   text-decoration: none;
 }
 
+.resource-link--primary {
+  border-color: var(--color-link);
+  background: var(--color-table-row-hover);
+  color: var(--color-heading);
+}
+
+.resource-link--primary:hover,
+.resource-link--primary:focus-visible {
+  border-color: var(--color-link-hover);
+  color: var(--color-link-hover);
+}
+
 .resource-link:hover,
 .resource-link:focus-visible {
   border-color: var(--color-border-strong);

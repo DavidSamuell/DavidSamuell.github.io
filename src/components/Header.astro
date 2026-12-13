@@ -59,7 +59,7 @@ const isActive = (href: string) =>
                   class="header-search__input"
                   type="search"
                   aria-label="Search this website"
-                  placeholder="Search articles, notes, papers, and projects..."
+                  placeholder="Search articles, papers, and projects..."
                   autocomplete="off"
                   spellcheck="false"
                 />
@@ -97,27 +97,7 @@ const isActive = (href: string) =>
         </a>
         <a class="page-link" href="/research/" aria-current={isActive('/research') ? 'page' : undefined}>Research</a>
         <a class="page-link" href="/projects/" aria-current={isActive('/projects') ? 'page' : undefined}>Projects</a>
-        <a class="page-link" href="/notes/" aria-current={isActive('/notes') ? 'page' : undefined}>Notes</a>
         <a class="page-link" href="/about/" aria-current={isActive('/about') ? 'page' : undefined}>About</a>
-
-        <div class="nav-more" data-nav-more>
-          <button
-            type="button"
-            class="page-link nav-more__button"
-            data-more-toggle
-            aria-haspopup="true"
-            aria-controls="nav-more-menu"
-            aria-expanded="false"
-          >
-            More
-          </button>
-          <div class="nav-more__menu" id="nav-more-menu">
-            <a class="nav-more__link" href="/rss.xml">RSS Feed</a>
-            <a class="nav-more__link" href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer">Hugging Face</a>
-            <a class="nav-more__link" href={SITE.socials.lazarus} target="_blank" rel="noopener noreferrer">LazarusNLP</a>
-            <a class="nav-more__link" href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a>
-          </div>
-        </div>
       </div>
     </nav>
   </div>
@@ -182,7 +162,7 @@ const isActive = (href: string) =>
       if (!searchResults || !searchStatus) return;
       searchResults.innerHTML = '';
       if (!query) {
-        searchStatus.textContent = 'Type to search articles, notes, publications, and projects.';
+        searchStatus.textContent = 'Type to search articles, papers, and projects.';
         return;
       }
       if (!items.length) {

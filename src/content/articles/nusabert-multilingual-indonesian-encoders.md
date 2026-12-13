@@ -23,5 +23,6 @@ Rather than training a massive multilingual encoder from scratch, NusaBERT build
 
 All models and training scripts are released openly through LazarusNLP:
 
+- **Paper:** [ACL Anthology · 2025.sealp-1.2](https://aclanthology.org/2025.sealp-1.2/)
 - **Code:** [github.com/LazarusNLP/NusaBERT](https://github.com/LazarusNLP/NusaBERT)
 - **Checkpoints:** [huggingface.co/LazarusNLP/NusaBERT-large](https://huggingface.co/LazarusNLP/NusaBERT-large)

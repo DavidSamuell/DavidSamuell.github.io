@@ -9,7 +9,7 @@ heroAlt: "Scaling curve illustrating retrieved context volume improving low-reso
 
 In extremely low-resource machine translation, the training or reference corpus you have on hand rarely matches the domain you need to translate at test time. Fine-tuning alone can overfit to a narrow genre, while zero-shot prompting struggles with unseen vocabulary and syntax.
 
-In our LoResMT @ EACL 2026 paper, **Context Volume Drives Performance: Tackling Domain Shift in Extremely Low-Resource Translation via RAG** (originally my MSc thesis at The University of Melbourne), we examine how retrieval-augmented generation behaves when target-domain parallel data is scarce or absent. Pairing NMT with RAG-grounded LLMs raised out-of-domain **chrF++ from 27.11 to 35.21**, nearly matching in-domain translation quality.
+In our LoResMT @ EACL 2026 paper, **[Context Volume Drives Performance: Tackling Domain Shift in Extremely Low-Resource Translation via RAG](https://aclanthology.org/2026.loresmt-1.7/)** (originally my MSc thesis at The University of Melbourne), we examine how retrieval-augmented generation behaves when target-domain parallel data is scarce or absent. Pairing NMT with RAG-grounded LLMs raised out-of-domain **chrF++ from 27.11 to 35.21**, nearly matching in-domain translation quality.
 
 ## Retrieval breadth under domain shift
 

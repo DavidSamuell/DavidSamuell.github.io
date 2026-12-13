@@ -27,6 +27,11 @@ import { SITE } from '../data/site';
             ))}
           </div>
           <div class="resource-links">
+            {project.deepDiveUrl && (
+              <a class="resource-link resource-link--primary" href={project.deepDiveUrl}>
+                Deep Dive &rarr;
+              </a>
+            )}
             {project.links.map((link) => (
               <a class="resource-link" href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}
