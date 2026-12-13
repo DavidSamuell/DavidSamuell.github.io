@@ -37,7 +37,6 @@ export const PROJECTS: Project[] = [
     description:
       'Open-sourced streaming Spanish phoneme recognition model and IPA training datasets on Hugging Face, built alongside Bookbot’s production on-device ASR/TTS systems across English, Indonesian, Spanish, and Swahili.',
     tags: ['Voice AI', 'On-Device ASR', 'TTS', 'ONNX'],
-    deepDiveUrl: '/blog/on-device-multilingual-speech-systems/',
     links: [
       { label: 'Hugging Face Org', href: 'https://huggingface.co/bookbot' },
     ],
