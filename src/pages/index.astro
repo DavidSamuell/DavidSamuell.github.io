@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+import { SKILL_GROUPS } from '../data/skills';
 import { formatDate } from '../utils/date';
 
 const allArticles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
@@ -35,11 +36,12 @@ const otherArticles = allArticles.filter((a) => a.id !== featuredArticle?.id).sl
           </svg>
           <span>Research</span>
         </a>
-        <a class="intro-cta" href="/about/">
+        <a class="intro-cta" href="/experience/">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v18M5 7h12l2 2-2 2H5V7zm2 6h12l-2 2 2 2H7v-4z" />
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
           </svg>
-          <span>About Me</span>
+          <span>Experience</span>
         </a>
         <a class="intro-cta intro-cta--secondary" href="/projects/">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -49,6 +51,23 @@ const otherArticles = allArticles.filter((a) => a.id !== featuredArticle?.id).sl
         </a>
       </div>
     </div>
+  </section>
+
+  <section class="home-stack" aria-labelledby="stack-heading">
+    <div class="column-header">
+      <h2 id="stack-heading" class="column-header__title">Core Focus &amp; Stack</h2>
+      <span class="column-header__rule" aria-hidden="true"></span>
+      <a class="column-header__more" href="/experience/#skills">Full experience &amp; skills &rarr;</a>
+    </div>
+
+    <dl class="stack-rows">
+      {SKILL_GROUPS.map((group) => (
+        <div class="stack-row">
+          <dt class="stack-row__label">{group.category}</dt>
+          <dd class="stack-row__value">{group.summary}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
   <section aria-labelledby="recent-writing-heading">

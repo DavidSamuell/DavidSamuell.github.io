@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 ---
 
-<BaseLayout title="About" description="Experience, education, skills, and research background of David Samuel Setiawan.">
+<BaseLayout title="About" description="About David Samuel Setiawan — Applied AI Engineer & NLP Researcher in Melbourne.">
   <header class="page-header">
     <h1 class="page-header__title">About</h1>
     <p class="page-header__lead">
@@ -13,75 +13,29 @@ import { SITE } from '../data/site';
 
   <div class="prose">
     <p>
-      I am an Applied AI Engineer with 3+ years shipping generative AI and voice AI systems to production. As Lead and sole AI Engineer at <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a>, I own the AI roadmap across agentic LLM workflows, MCP agent tooling, RAG with vector databases, release-gating evaluation harnesses, and on-device ASR/TTS. I also collaborate closely with UNICEF, partner schools, and university researchers.
+      I work across applied AI engineering and academic NLP research. By day, I serve as Lead AI Engineer at <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a>, owning the AI roadmap across agentic LLM workflows, MCP developer tooling, RAG systems, release-gating evaluation harnesses, and on-device ASR/TTS for child literacy in English, Indonesian, Spanish, and Swahili.
+    </p>
+    <p>
+      Alongside industry work, I am a Research Assistant at The University of Melbourne working on speech pipelines and self-supervised audio interpretability for a Timor-Leste child-language study, after developing <a href="https://github.com/naarm-nlp/mudidi" target="_blank" rel="noopener noreferrer">MUDIDI</a> (EMNLP 2026). I am also part of <a href={SITE.socials.lazarus} target="_blank" rel="noopener noreferrer">LazarusNLP</a>, building open models and benchmarks for Indonesian and regional languages.
+    </p>
+    <p>
+      For full work history, education, and technical skills, see <a href="/experience/">Experience &amp; Skills</a>. For papers and open datasets, see <a href="/research/">Research &amp; Publications</a>.
     </p>
 
-    <h2>Experience</h2>
-
-    <h3>Bookbot — Melbourne, VIC</h3>
-    <p><em>AI reading-tutor app (50K+ Google Play downloads) in English, Indonesian, Spanish, and Swahili.</em></p>
-
-    <p><strong>Lead Artificial Intelligence Engineer</strong> · Jul 2025 – Present</p>
+    <h2>Research &amp; Engineering Interests</h2>
     <ul>
-      <li>Designed a multi-stage LLM-as-judge labelling pipeline turning 1,400+ hours of noisy production audio into a 400+ hour labelled dataset; the resulting phoneme model cut error rate from <strong>21.7% to 11.3%</strong> (48% relative) on Bookbot’s human-annotated children’s reading test set.</li>
-      <li>Extending <em>Lexikos</em> (~3.5M-record pronunciation lexicon across 11 locales) into an LLM writer/checker workflow with structured outputs and human-in-the-loop approval gates guarding every audited write.</li>
-      <li>Built shared team memory for Claude Code and Codex via MCP tools, decision/eval logging hooks, and nightly knowledge-base linting — open-sourced as <a href="https://github.com/DavidSamuell/llm-second-brain" target="_blank" rel="noopener noreferrer">llm-second-brain</a>.</li>
-      <li>Own release-gating evaluation harnesses for every in-app TTS voice (multi-ASR intelligibility, speaker similarity, blinded listening) and offline production-replay ASR regression testing.</li>
-      <li>Cut audiobook production from 2 hours to 20 minutes per book using LLM cue-point inference and embedding-based semantic search over a sound library.</li>
-      <li>Technical lead for UNICEF-funded school pilots and shipped Colombian Spanish ASR/TTS across ~10 partner schools, open-sourcing the model and two IPA datasets on Hugging Face.</li>
+      <li>Agentic AI systems, tool-calling LLM workflows, MCP tooling, and shared agent memory</li>
+      <li>LLM guardrails, LLM-as-judge pipelines, and release-gating evaluation harnesses</li>
+      <li>Low-resource NLP, extremely low-resource machine translation via RAG, and multilingual document understanding</li>
+      <li>On-device speech recognition (ASR), phoneme recognition, and streaming TTS for child literacy</li>
     </ul>
 
-    <p><strong>Artificial Intelligence Engineer</strong> · Feb 2023 – Jul 2025</p>
-    <ul>
-      <li>Prototyped a streaming, tool-calling voice conversation agent (streaming ASR → LLM → streaming TTS) in async Python with bidirectional gRPC on Cloud Run, supporting GPT, Claude, and Gemini with Redis-backed transcripts.</li>
-      <li>Deployed a human-in-the-loop RAG support assistant for Indonesian teachers and parents during the Australia–Indonesia INOVASI partnership using Pinecone and Redis semantic caching (57% cache hit rate).</li>
-      <li>Delivered 8 internal GCP REST services (Python, Flask, Cloud Functions) for multilingual book levelling, focus-word selection, TTS generation, and automated CDN asset publishing.</li>
-      <li>Cut English on-device ASR word error rate by 7% (relative) while maintaining ASR/TTS pipelines across English, Indonesian, and Swahili.</li>
-    </ul>
-
-    <h3>The University of Melbourne — Melbourne, VIC</h3>
-    <p><strong>Research Assistant (concurrent, part-time)</strong> · Aug 2026 – Present</p>
-    <ul>
-      <li>Lead developer on a Timor-Leste child-language study (~300 households, 2,000+ hours of home audio), building speech pipelines (voice-type classification, adult word counts, conversational turns) and fine-tuning self-supervised audio models with interpretability analysis.</li>
-    </ul>
-    <p><strong>Research Assistant (concurrent, part-time)</strong> · Mar 2026 – Jul 2026</p>
-    <ul>
-      <li>Sole developer of <a href="https://github.com/naarm-nlp/mudidi" target="_blank" rel="noopener noreferrer">MUDIDI</a> (EMNLP 2026): scoped requirements with humanities researchers, set up multilingual translator annotation workflows, and shipped the open-source dictionary digitization pipeline.</li>
-    </ul>
-
-    <h3>FOTOYU — Jakarta, Indonesia</h3>
-    <p><strong>AI Engineer Intern</strong> · Aug 2022 – Feb 2023</p>
-    <ul>
-      <li>Accelerated production face detection and recognition pipelines by 1.5&times; using Torch-TensorRT with systematic latency–accuracy benchmarking.</li>
-    </ul>
-
-    <h2>Education</h2>
-    <ul>
-      <li>
-        <strong>Master of Information Technology (Artificial Intelligence)</strong> — The University of Melbourne (Mar 2025 – Dec 2025)<br />
-        Graduated with Distinction (WAM 79.75); thesis research published at LoResMT @ EACL 2026.
-      </li>
-      <li>
-        <strong>Master of Business Analytics (Information Technology)</strong> — Kaplan Business School (Mar 2026 – Feb 2027, expected)
-      </li>
-      <li>
-        <strong>Bachelor of Computer Science</strong> — Bina Nusantara University (Sep 2019 – Sep 2023)<br />
-        Graduated Summa Cum Laude (GPA 3.95/4.00); merit-based scholarship (top 10% of student body).
-      </li>
-    </ul>
-
-    <h2>Technical Skills</h2>
-    <ul>
-      <li><strong>Generative AI &amp; Agents:</strong> Claude, OpenAI GPT, Gemini (Vertex AI), tool/function calling, multi-step LLM workflows, headless coding agents (Claude Code, Codex), MCP servers, structured outputs, prompt &amp; context engineering.</li>
-      <li><strong>RAG &amp; Data:</strong> Retrieval-augmented generation, embeddings &amp; semantic search, Pinecone, Redis semantic caching, Azure Cosmos DB, SQL.</li>
-      <li><strong>Guardrails &amp; Evaluation:</strong> LLM-as-judge, human-in-the-loop approval gates, audited writes, release-gating evaluation harnesses, regression replays, ablations, human annotation.</li>
-      <li><strong>Backend &amp; Cloud:</strong> Python, async Python (<code>asyncio</code>, bidirectional gRPC), Flask, pytest, Docker, GCP (Cloud Run, Cloud Functions), Azure (Blob Storage, Functions), AWS (EC2, S3), CI/CD, OAuth 2.1.</li>
-      <li><strong>ML &amp; Speech:</strong> PyTorch, Hugging Face Transformers, LoRA/QLoRA, ASR, TTS, phoneme recognition, multi-GPU DDP, ONNX, TensorRT, on-device optimization, MLflow, Weights &amp; Biases.</li>
-    </ul>
+    <h2>Languages</h2>
+    <p>Indonesian (native) &middot; English (full professional)</p>
 
     <h2>Contact &amp; Links</h2>
     <p>
-      Always happy to discuss agentic AI systems, evaluation harnesses, voice AI, or low-resource NLP research.
+      Always happy to talk about agentic AI systems, evaluation harnesses, voice AI, or low-resource NLP research.
     </p>
     <div class="resource-links">
       <a class="resource-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>

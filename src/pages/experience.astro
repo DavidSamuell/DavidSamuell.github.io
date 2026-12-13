@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { SKILL_GROUPS } from '../data/skills';
+---
+
+<BaseLayout title="Experience" description="Work experience, education, and technical skills of David Samuel Setiawan.">
+  <header class="page-header">
+    <h1 class="page-header__title">Experience &amp; Skills</h1>
+    <p class="page-header__lead">
+      3+ years shipping generative AI, agentic workflows, evaluation harnesses, and on-device voice AI to production alongside peer-reviewed NLP research.
+    </p>
+  </header>
+
+  <section class="cv-section" aria-labelledby="work-heading">
+    <div class="column-header">
+      <h2 id="work-heading" class="column-header__title">Work Experience</h2>
+      <span class="column-header__rule" aria-hidden="true"></span>
+    </div>
+
+    <article class="role-card">
+      <div class="role-card__header">
+        <div>
+          <h3 class="role-card__title">Lead Artificial Intelligence Engineer</h3>
+          <p class="role-card__org">
+            <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a> · Melbourne, VIC (Full-time)
+          </p>
+        </div>
+        <span class="role-card__period">Jul 2025 – Present</span>
+      </div>
+      <p class="role-card__context">
+        AI reading-tutor app listening to children read aloud (50K+ Google Play downloads; English, Indonesian, Spanish, Swahili). Report to the CEO and own the AI roadmap.
+      </p>
+      <ul class="role-card__list">
+        <li>Designed a multi-stage LLM-as-judge labelling pipeline turning 1,400+ hours of noisy production recordings from Azure Cosmos DB &amp; Blob Storage into a 400+ hour labelled dataset; the resulting phoneme model cut error rate from <strong>21.7% to 11.3%</strong> (48% relative) on Bookbot’s human-annotated children’s reading test set.</li>
+        <li>Extending <em>Lexikos</em> (~3.5M-record pronunciation lexicon across 11 locales) into an LLM writer/checker workflow with structured outputs and human-in-the-loop approval gates guarding every audited write to production.</li>
+        <li>Built shared team memory for Claude Code and Codex via MCP tools, decision/eval logging hooks, and nightly knowledge-base linting — open-sourced as <a href="https://github.com/DavidSamuell/llm-second-brain" target="_blank" rel="noopener noreferrer">llm-second-brain</a>.</li>
+        <li>Own release-gating evaluation harnesses: a TTS suite every in-app voice passes (multi-ASR intelligibility, speaker similarity, blinded listening) and an ASR harness replaying production logic offline to catch drift.</li>
+        <li>Cut audiobook production from 2 hours to 20 minutes per book using an LLM to infer sound-effect cue points with embedding-based semantic search over a sound library.</li>
+        <li>Technical lead for UNICEF-funded school pilots and shipped Colombian Spanish ASR/TTS across ~10 partner schools, open-sourcing the model and two IPA datasets on Hugging Face.</li>
+      </ul>
+    </article>
+
+    <article class="role-card">
+      <div class="role-card__header">
+        <div>
+          <h3 class="role-card__title">Artificial Intelligence Engineer</h3>
+          <p class="role-card__org">
+            <a href={SITE.socials.bookbot} target="_blank" rel="noopener noreferrer">Bookbot</a> · Melbourne, VIC (Full-time)
+          </p>
+        </div>
+        <span class="role-card__period">Feb 2023 – Jul 2025</span>
+      </div>
+      <ul class="role-card__list">
+        <li>Prototyped a streaming, tool-calling voice conversation agent (streaming ASR → LLM → streaming TTS) in async Python with bidirectional gRPC on Cloud Run, supporting GPT, Claude, and Gemini with Redis-backed transcripts.</li>
+        <li>Deployed a human-in-the-loop RAG support assistant for Bookbot’s Indonesian users during INOVASI (Australia–Indonesia government education partnership) using Pinecone and Redis semantic caching (<strong>57% cache hit rate</strong>).</li>
+        <li>Delivered 8 internal GCP REST services (Python, Flask, Cloud Functions) for LLM book levelling, focus-word selection, question/summary generation, TTS endpoints, and automated CDN asset publishing.</li>
+        <li>Cut English on-device ASR word error rate by <strong>7% (relative)</strong> while maintaining production ASR/TTS pipelines across English, Indonesian, and Swahili.</li>
+      </ul>
+    </article>
+
+    <article class="role-card">
+      <div class="role-card__header">
+        <div>
+          <h3 class="role-card__title">Research Assistant (Speech &amp; NLP)</h3>
+          <p class="role-card__org">The University of Melbourne · Melbourne, VIC (Concurrent, Part-time)</p>
+        </div>
+        <span class="role-card__period">Mar 2026 – Present</span>
+      </div>
+      <ul class="role-card__list">
+        <li><strong>Timor-Leste Child-Language Study (Aug 2026 – Present):</strong> Lead developer across ~300 households and 2,000+ hours of home audio, building speech pipelines (voice-type classification, adult word counts, conversational turns) and fine-tuning self-supervised audio models with interpretability analysis.</li>
+        <li><strong>MUDIDI (Mar 2026 – Jul 2026):</strong> Sole developer of <a href="https://github.com/naarm-nlp/mudidi" target="_blank" rel="noopener noreferrer">MUDIDI</a> (EMNLP 2026): scoped requirements with humanities researchers, set up translator annotation workflows, and shipped an open-source LLM dictionary digitization pipeline.</li>
+      </ul>
+    </article>
+
+    <article class="role-card">
+      <div class="role-card__header">
+        <div>
+          <h3 class="role-card__title">AI Engineer Intern</h3>
+          <p class="role-card__org">FOTOYU · Jakarta, Indonesia</p>
+        </div>
+        <span class="role-card__period">Aug 2022 – Feb 2023</span>
+      </div>
+      <ul class="role-card__list">
+        <li>Made production face detection and recognition pipelines <strong>1.5&times; faster</strong> with Torch-TensorRT, benchmarking latency against accuracy.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="cv-section" id="education" aria-labelledby="edu-heading">
+    <div class="column-header">
+      <h2 id="edu-heading" class="column-header__title">Education</h2>
+      <span class="column-header__rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-item__top">
+          <h3 class="edu-item__degree">Master of Information Technology (Artificial Intelligence)</h3>
+          <span class="role-card__period">Mar 2025 – Dec 2025</span>
+        </div>
+        <p class="edu-item__school">The University of Melbourne</p>
+        <p class="edu-item__note">Graduated with Distinction (WAM 79.75); thesis published at LoResMT @ EACL 2026.</p>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-item__top">
+          <h3 class="edu-item__degree">Master of Business Analytics (Information Technology)</h3>
+          <span class="role-card__period">Mar 2026 – Feb 2027 (expected)</span>
+        </div>
+        <p class="edu-item__school">Kaplan Business School</p>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-item__top">
+          <h3 class="edu-item__degree">Bachelor of Computer Science</h3>
+          <span class="role-card__period">Sep 2019 – Sep 2023</span>
+        </div>
+        <p class="edu-item__school">Bina Nusantara University</p>
+        <p class="edu-item__note">Graduated Summa Cum Laude (GPA 3.95/4.00); merit-based scholarship (top 10% of student body).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="skills" aria-labelledby="skills-heading">
+    <div class="column-header">
+      <h2 id="skills-heading" class="column-header__title">Technical Skills</h2>
+      <span class="column-header__rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="skills-groups">
+      {SKILL_GROUPS.map((group) => (
+        <div class="skills-group">
+          <h3 class="skills-group__title">{group.category}</h3>
+          <div class="tag-list">
+            {group.items.map((item) => (
+              <span class="tag-pill">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

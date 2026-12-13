@@ -927,6 +927,175 @@ hr {
   background: var(--color-border);
 }
 
+.column-header__more {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-link);
+  white-space: nowrap;
+}
+
+/* Compact Core Focus & Stack block on Homepage */
+.home-stack {
+  margin: 0 0 46px;
+}
+
+.stack-rows {
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.stack-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 8px 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: baseline;
+}
+
+.stack-row__label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.stack-row__value {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Experience, Education & Skills page */
+.cv-section {
+  margin-bottom: 2.5rem;
+}
+
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
+.role-card {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  margin-bottom: 1rem;
+}
+
+.role-card:last-child {
+  margin-bottom: 0;
+}
+
+.role-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.role-card__title {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-heading);
+}
+
+.role-card__org {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.role-card__period {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.role-card__context {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.role-card__list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.role-card__list li {
+  margin-bottom: 0.45rem;
+}
+
+.role-card__list li:last-child {
+  margin-bottom: 0;
+}
+
+.edu-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.edu-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.edu-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.edu-item__degree {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-heading);
+}
+
+.edu-item__school {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+.edu-item__note {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.skills-groups {
+  display: grid;
+  gap: 1rem;
+}
+
+.skills-group {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.skills-group__title {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
 .post-entry {
   display: flex;
   align-items: flex-start;
@@ -1743,6 +1912,11 @@ hr {
 }
 
 @media (max-width: 520px) {
+  .stack-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
   .post-entry {
     display: block;
   }

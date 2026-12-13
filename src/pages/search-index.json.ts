@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { PUBLICATIONS } from '../data/publications';
 import { PROJECTS } from '../data/projects';
+import { SKILL_GROUPS } from '../data/skills';
 
 export async function GET() {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -27,6 +28,14 @@ export async function GET() {
       kind: 'Project',
       tags: p.tags,
     })),
+    {
+      title: 'Experience, Education & Technical Skills',
+      description:
+        'Lead AI Engineer at Bookbot, Research Assistant at The University of Melbourne, AI Engineer Intern at FOTOYU, plus full technical skills.',
+      url: '/experience/',
+      kind: 'Experience',
+      tags: SKILL_GROUPS.flatMap((g) => g.items),
+    },
   ];
 
   return new Response(JSON.stringify(entries), {
